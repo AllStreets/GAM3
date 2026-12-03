@@ -72,6 +72,8 @@ export class GlobeEngine {
 
   constructor(private canvas: HTMLCanvasElement) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true })
+    // Register the module-level singleton accessor (getActiveEngine) for this instance.
+    // eslint-disable-next-line @typescript-eslint/no-this-alias
     _activeEngine = this
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
 

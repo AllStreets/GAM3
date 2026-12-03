@@ -20,6 +20,7 @@ export function BurnGradeReadout() {
 
   useEffect(() => {
     if (!lastManeuver) return
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- show the readout when a new burn lands; timer below hides it
     setVisible(lastManeuver)
     setTrickShot(lastTrickShot)
     const id = setTimeout(() => { setVisible(null); setTrickShot(null) }, 2500)

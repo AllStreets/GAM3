@@ -47,6 +47,7 @@ export default function PostcardButton() {
     lastNudgeSimTime = now
 
     // Show nudge for ~3s
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- timed nudge triggered by a new completion
     setShowNudge(true)
     if (nudgeTimerRef.current) clearTimeout(nudgeTimerRef.current)
     nudgeTimerRef.current = setTimeout(() => setShowNudge(false), 3000)
@@ -64,6 +65,7 @@ export default function PostcardButton() {
     if (now - lastNudgeSimTime < NUDGE_COOLDOWN_SIM_S) return
     lastNudgeSimTime = now
 
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- timed nudge triggered by a new reveal
     setShowNudge(true)
     if (nudgeTimerRef.current) clearTimeout(nudgeTimerRef.current)
     nudgeTimerRef.current = setTimeout(() => setShowNudge(false), 3000)

@@ -23,6 +23,7 @@ function useCountUp(target: number, ms: number, running: boolean): number {
   const startRef = useRef<number | null>(null)
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reset the counter when the animation stops
     if (!running) { setValue(0); return }
     startRef.current = null
     const tick = (now: number) => {
@@ -111,6 +112,7 @@ export default function CompletionCinematic() {
     if (!active || active.phase < 4) return
     const ev = active.event
     clearedRef.current = ev.contractId
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- auto-dismiss once the final phase is reached
     setActive(null)
     clearCompletion()
   }, [active?.phase]) // eslint-disable-line react-hooks/exhaustive-deps

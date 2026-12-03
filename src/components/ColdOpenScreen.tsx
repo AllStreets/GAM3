@@ -68,11 +68,13 @@ export default function ColdOpenScreen() {
       events,
       contracts,
     })
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-shot compute once events have loaded
     setSummary(built)
   }, [founded, events, contracts, summary])
 
   // Determine whether we have a meaningful digest to show.
   // Guard: only show a given atSim once per session (double-mount protection).
+  /* eslint-disable react-hooks/refs -- the consumed set is a session-lifetime show-once guard, read intentionally at render */
   const digestContent = (() => {
     if (!digest) return null
     if (consumedAtSimRef.current.has(digest.atSim)) return null
@@ -80,6 +82,7 @@ export default function ColdOpenScreen() {
     if (lines.length === 0) return null
     return { lines, atSim: digest.atSim }
   })()
+  /* eslint-enable react-hooks/refs */
 
   // Decide if the screen should show at all.
   // Show when: founded + (returning with events recap OR server digest present).

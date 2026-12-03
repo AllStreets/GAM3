@@ -80,6 +80,7 @@ export default function PlaceCard() {
 
   useEffect(() => {
     if (!place) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset when the place is cleared
       setPlaceImage(null)
       setImgError(false)
       setTaskingConfirm(null)
