@@ -90,6 +90,7 @@ export default function Walkthrough() {
   /* Load persisted flag after mount (SSR-safe) */
   useEffect(() => {
     const saved = loadJSON<OnboardedState>(PERSIST_KEY, { done: false })
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- SSR-safe load of the persisted flag after mount
     setOnboarded(saved.done)
   }, [])
 

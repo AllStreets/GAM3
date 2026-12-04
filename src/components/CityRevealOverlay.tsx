@@ -66,6 +66,7 @@ export default function CityRevealOverlay() {
     if (!reveal) {
       // Tear down: clear timers, reset all state.
       if (bloomTimerRef.current) clearTimeout(bloomTimerRef.current)
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset when the reveal is cleared
       setVisible(false)
       setBloomed(false)
       setPlaceImage(null)

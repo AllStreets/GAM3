@@ -354,7 +354,7 @@ describe('contractStore', () => {
     useContractStore.getState().accept('c1')
     // Tick 1 — 30s accumulated, not done
     useContractStore.getState().evaluate(useGameStore.getState().satellites, 5000)
-    let c = useContractStore.getState().contracts.find((x) => x.id === 'c1')!
+    const c = useContractStore.getState().contracts.find((x) => x.id === 'c1')!
     expect(c.status).toBe('active')
     expect(c.progress?.dwellAccumSec).toBeGreaterThan(0)
   })

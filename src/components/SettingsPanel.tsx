@@ -26,6 +26,7 @@ export default function SettingsPanel() {
 
   // Reflect the persisted mute state once mounted (audio is client-only).
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- audio is client-only; sync mute state after mount
     setMuted(audio.isMuted())
   }, [open])
 
