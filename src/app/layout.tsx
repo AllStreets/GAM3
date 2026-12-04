@@ -18,7 +18,11 @@ export const metadata: Metadata = {
   description: 'The watch from above.',
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <ClerkProvider>
       <html
